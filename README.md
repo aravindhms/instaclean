@@ -2,51 +2,67 @@
 
 Find who doesn't follow you back on Instagram — 100% private, no login, no scraping, no bots.
 
-**Live:** just open `index.html` in any browser (or serve with `python -m http.server`).
+**Live:** open `index.html` in any browser, or serve locally with `python -m http.server 5500`.
 
 ## How it works
 
-1. Download your Instagram data export (HTML or JSON format) from Instagram settings
-2. Upload your `followers_*.html` and `following.html` files
-3. InstaClean compares them locally in your browser and shows who doesn't follow back
+1. Download your Instagram data export from Instagram settings (see below)
+2. Drop the **ZIP file** directly, or upload individual HTML/JSON files
+3. InstaClean compares them locally in your browser — nothing is sent anywhere
 
 ## Features
 
-- Supports multiple followers files (`followers_1.html`, `followers_2.html`, etc.)
-- Works with both **HTML** and **JSON** Instagram exports
-- Filter: **Not Following Back** / **Mutual Follows** / **Your Fans**
-- Search by username
-- Paginated list (50 per page)
-- Export results as **CSV** or **HTML**
+- **ZIP drag-and-drop** — drop the raw Instagram export ZIP, files are auto-detected inside
+- **Follow dates** — see exactly when you followed each person ("Since Jul 23, 2026")
+- **Sort** — Oldest first · Newest first · A → Z · Z → A
+- **Dark mode** — toggle in header, preference saved locally
+- **Filter tabs** — Not following back · Mutual follows · Your fans
+- **Search** — filter by username instantly
+- **Paginated list** — 50 per page, fast even with thousands of accounts
+- **Copy all** — copies all @usernames in the current view to clipboard
+- **Export as CSV** — includes username, profile URL, follow date
+- **Export as HTML** — clean standalone file with a sortable table, clickable links
 
 ## Zero risk
 
 | What we do NOT do | Why it matters |
 |---|---|
-| No Instagram login | Can't be detected or banned |
-| No API calls | No rate limits |
-| No scraping | No ToS violation |
+| No Instagram login | Can't be detected or flagged |
+| No API calls | No rate limits hit |
+| No scraping | No Terms of Service violation |
 | No server | Your data never leaves your device |
 
-You unfollow manually at your own pace — the app only tells you who to unfollow.
+Unfollow manually at your own pace — the app only tells you who to consider unfollowing.
 
-## Getting your Instagram data
+> **Tip:** Unfollow around 10–20 accounts per hour to stay under Instagram's radar.
+
+## Getting your Instagram data export
 
 1. Instagram app → Profile → ☰ → **Settings and privacy**
 2. **Your activity** → **Download your information**
-3. Select **Followers and Following** → format: **HTML** → Create files
-4. Wait for the email → download ZIP → extract → open `connections/followers_and_following/`
-5. Upload the files
+3. Select **Followers and Following** → format: **HTML** → **Create files**
+4. Wait for the email → download the **ZIP**
+5. Drop the ZIP directly into InstaClean, or extract and upload files individually
 
-## Files
+## Supported file formats
+
+| File | Format |
+|---|---|
+| `followers_1.html`, `followers_2.html`, … | HTML (Instagram export) |
+| `following.html` | HTML (Instagram export) |
+| `followers_*.json`, `following.json` | JSON (Instagram export) |
+| `instagram-*.zip` | ZIP containing any of the above |
+
+## Project structure
 
 ```
-index.html   — UI
-style.css    — Minimal styles (system fonts, no external deps)
-app.js       — Parse, compare, render, export
+index.html      — UI
+style.css       — Minimal styles (system fonts, dark mode, no external deps)
+app.js          — Parse, compare, sort, paginate, export
+jszip.min.js    — Local copy of JSZip (for ZIP extraction, no CDN)
 ```
 
-No build step, no npm, no framework. Plain HTML/CSS/JS.
+No build step. No npm. No framework. Plain HTML + CSS + JS.
 
 ---
 

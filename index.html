@@ -5,13 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>InstaClean – Non-Follower Finder</title>
   <meta name="description" content="Find who doesn't follow you back on Instagram. Upload your data export — 100% private, no login." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23e0245e'/><circle cx='50' cy='50' r='20' fill='none' stroke='white' stroke-width='8'/><circle cx='68' cy='32' r='6' fill='white'/></svg>" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
   <header>
     <span class="logo">InstaClean</span>
-    <span class="badge">No login · No server · 100% private</span>
+    <div class="header-right">
+      <span class="badge">No login · No server · 100% private</span>
+      <button id="themeBtn" class="icon-btn" title="Toggle dark mode">☽</button>
+    </div>
   </header>
 
   <main>
@@ -19,7 +23,17 @@
     <!-- Upload -->
     <section id="upload-section">
       <h1>Who doesn't follow you back?</h1>
-      <p class="sub">Upload your Instagram data export files (HTML or JSON). Processed locally in your browser.</p>
+      <p class="sub">Upload your Instagram data export. Supports <strong>.html</strong>, <strong>.json</strong>, or the whole <strong>.zip</strong> file.</p>
+
+      <!-- ZIP drop -->
+      <div class="zip-zone" id="zipZone">
+        <input type="file" id="zipFile" accept=".zip" hidden />
+        <span class="zip-icon">⬇</span>
+        <span>Drop your Instagram <strong>.zip</strong> export here, or <u id="zipClick" style="cursor:pointer">browse</u></span>
+        <span class="drop-status" id="zipStatus"></span>
+      </div>
+
+      <div class="divider"><span>or upload files individually</span></div>
 
       <div class="upload-grid">
         <div class="drop-zone" id="followersZone">
@@ -48,8 +62,7 @@
           <li>Instagram app → Profile → ☰ → <strong>Settings and privacy</strong></li>
           <li><strong>Your activity</strong> → <strong>Download your information</strong></li>
           <li>Select <strong>Followers and Following</strong> → format: <strong>HTML</strong> → Create files</li>
-          <li>Wait for email → download ZIP → extract → open <code>connections/followers_and_following/</code></li>
-          <li>Upload the files above</li>
+          <li>Wait for the email → download the <strong>ZIP</strong> and drop it above, or extract and upload the files individually</li>
         </ol>
       </details>
     </section>
@@ -83,16 +96,22 @@
           <button class="tab" data-filter="mutual">Mutual <span id="tabCountMutual"></span></button>
           <button class="tab" data-filter="fans">Fans <span id="tabCountFans"></span></button>
         </div>
+        <select id="sortSelect" class="sort-select">
+          <option value="oldest">Oldest first</option>
+          <option value="newest">Newest first</option>
+          <option value="az">A → Z</option>
+          <option value="za">Z → A</option>
+        </select>
+        <button id="copyBtn" class="btn-sm">⎘ Copy</button>
         <button id="exportBtn" class="btn-sm">↓ CSV</button>
         <button id="exportHtmlBtn" class="btn-sm">↓ HTML</button>
       </div>
 
       <div id="userList"></div>
-
       <p class="empty hidden" id="emptyState">🎉 Everyone follows you back.</p>
 
       <p class="safety">
-        <strong>Tip:</strong> Unfollow manually — around 10–20 per hour — to avoid Instagram flagging your account.
+        <strong>Tip:</strong> Unfollow manually — around 10–20 per hour — to avoid Instagram flagging your account. Click <em>Open ↗</em> to visit a profile.
       </p>
 
     </section>
@@ -101,6 +120,7 @@
 
   <footer>InstaClean · Not affiliated with Instagram / Meta</footer>
 
+  <script src="jszip.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
