@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InstaClean – Non-Follower Finder</title>
+  <meta name="description" content="Find who doesn't follow you back on Instagram. Upload your data export — 100% private, no login." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <span class="logo">InstaClean</span>
+    <span class="badge">No login · No server · 100% private</span>
+  </header>
+
+  <main>
+
+    <!-- Upload -->
+    <section id="upload-section">
+      <h1>Who doesn't follow you back?</h1>
+      <p class="sub">Upload your Instagram data export files (HTML or JSON). Processed locally in your browser.</p>
+
+      <div class="upload-grid">
+        <div class="drop-zone" id="followersZone">
+          <input type="file" id="followersFile" accept=".json,.html,.htm" hidden multiple />
+          <div class="drop-icon">↑</div>
+          <div class="drop-title">followers_*.html / .json</div>
+          <div class="drop-hint">Click or drop · Multiple files OK</div>
+          <div class="drop-status" id="followersStatus"></div>
+          <div class="file-list" id="followersFileList"></div>
+        </div>
+
+        <div class="drop-zone" id="followingZone">
+          <input type="file" id="followingFile" accept=".json,.html,.htm" hidden />
+          <div class="drop-icon">↑</div>
+          <div class="drop-title">following.html / .json</div>
+          <div class="drop-hint">Click or drop</div>
+          <div class="drop-status" id="followingStatus"></div>
+        </div>
+      </div>
+
+      <button id="analyzeBtn" disabled>Analyze</button>
+
+      <details class="guide">
+        <summary>How to get these files from Instagram</summary>
+        <ol>
+          <li>Instagram app → Profile → ☰ → <strong>Settings and privacy</strong></li>
+          <li><strong>Your activity</strong> → <strong>Download your information</strong></li>
+          <li>Select <strong>Followers and Following</strong> → format: <strong>HTML</strong> → Create files</li>
+          <li>Wait for email → download ZIP → extract → open <code>connections/followers_and_following/</code></li>
+          <li>Upload the files above</li>
+        </ol>
+      </details>
+    </section>
+
+    <!-- Results -->
+    <section id="results-section" class="hidden">
+
+      <div class="stats-row">
+        <div class="stat">
+          <div class="stat-n" id="statFollowing">0</div>
+          <div class="stat-l">Following</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n" id="statFollowers">0</div>
+          <div class="stat-l">Followers</div>
+        </div>
+        <div class="stat accent">
+          <div class="stat-n" id="statNonFollowers">0</div>
+          <div class="stat-l">Not following back</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n" id="statMutual">0</div>
+          <div class="stat-l">Mutual</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input type="text" id="searchInput" placeholder="Search…" />
+        <div class="tabs">
+          <button class="tab active" data-filter="non-followers">Not following back <span id="tabCountNF"></span></button>
+          <button class="tab" data-filter="mutual">Mutual <span id="tabCountMutual"></span></button>
+          <button class="tab" data-filter="fans">Fans <span id="tabCountFans"></span></button>
+        </div>
+        <button id="exportBtn" class="btn-sm">↓ CSV</button>
+        <button id="exportHtmlBtn" class="btn-sm">↓ HTML</button>
+      </div>
+
+      <div id="userList"></div>
+
+      <p class="empty hidden" id="emptyState">🎉 Everyone follows you back.</p>
+
+      <p class="safety">
+        <strong>Tip:</strong> Unfollow manually — around 10–20 per hour — to avoid Instagram flagging your account.
+      </p>
+
+    </section>
+
+  </main>
+
+  <footer>InstaClean · Not affiliated with Instagram / Meta</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
