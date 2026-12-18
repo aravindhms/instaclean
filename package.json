@@ -1,0 +1,24 @@
+{
+  "name": "instaclean",
+  "version": "1.0.0",
+  "description": "Find who doesn't follow you back on Instagram — 100% private, no login, no scraping, no bots",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python -m http.server 5500",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aravindhms/instaclean.git"
+  },
+  "keywords": [
+    "instagram",
+    "followers",
+    "analytics"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@vercel/analytics": "^1.4.1"
+  }
+}
