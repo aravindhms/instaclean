@@ -2,7 +2,9 @@
 
 Find who doesn't follow you back on Instagram — 100% private, no login, no scraping, no bots.
 
-**Live:** open `index.html` in any browser, or serve locally with `python -m http.server 5500`.
+**Live Demo:** https://instaclean-nu.vercel.app/
+
+Or open `index.html` in any browser, or serve locally with `python -m http.server 5500`.
 
 ## How it works
 
